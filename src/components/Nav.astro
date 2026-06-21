@@ -1,0 +1,24 @@
+---
+import Wordmark from "./Wordmark.astro";
+const links = [
+  { href: "#demo", label: "Demo" },
+  { href: "#how", label: "How it works" },
+  { href: "#compare", label: "Why not a template?" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
+];
+---
+<header class="sticky top-0 z-50 border-b border-line/80 bg-paper/85 backdrop-blur-md">
+  <nav class="container-x flex h-16 items-center justify-between">
+    <Wordmark />
+    <div class="hidden items-center gap-8 md:flex">
+      {links.map((l) => (
+        <a href={l.href} class="text-sm font-medium text-ink-2 transition hover:text-ink">{l.label}</a>
+      ))}
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#demo" class="hidden text-sm font-semibold text-ink-2 transition hover:text-ink sm:inline">See it work</a>
+      <a href="#waitlist" class="btn btn-primary !px-4 !py-2.5 text-sm">Request access</a>
+    </div>
+  </nav>
+</header>

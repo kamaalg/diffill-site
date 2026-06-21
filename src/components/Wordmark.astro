@@ -1,0 +1,13 @@
+---
+interface Props { class?: string }
+const { class: cls = "" } = Astro.props;
+---
+<a href="#top" class={`inline-flex items-center gap-2.5 ${cls}`} aria-label="diffill home">
+  <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="7" fill="#14171f"></rect>
+    <rect x="6" y="8" width="20" height="3" rx="1.5" fill="#8a8f9c"></rect>
+    <rect x="6" y="14.5" width="13" height="3" rx="1.5" fill="#8a8f9c"></rect>
+    <rect x="6" y="21" width="20" height="3.5" rx="1.75" fill="#2f54eb"></rect>
+  </svg>
+  <span class="text-[19px] font-extrabold tracking-tight text-ink">diffill</span>
+</a>

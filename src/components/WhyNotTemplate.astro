@@ -1,0 +1,60 @@
+---
+const rows = [
+  { case: "Insert a known value (name, date, fee) into a fixed spot", template: "yes", diffill: "yes", note: "Pure data → a template engine is the right, cheaper tool." },
+  { case: "Validate each value (type, range, regex, length) before it lands", template: "no", diffill: "yes", note: "diffill rejects & re-drafts anything that breaks the rules." },
+  { case: "Write a field from surrounding context (e.g. a scope summary)", template: "no", diffill: "yes", note: "The judgment fields — the ones a template can’t fill." },
+  { case: "Keep that written field consistent with data elsewhere in the doc", template: "no", diffill: "yes", note: "Bidirectional: generated text reflects the party, term & fees." },
+  { case: "Guarantee untouched clauses / formulas are never altered", template: "partial", diffill: "yes", note: "Templates re-render; diffill edits in place, slots only." },
+];
+const cell = (v: string) => v === "yes"
+  ? '<span class="tag" style="background:var(--color-filled-soft);color:var(--color-filled)">✓ yes</span>'
+  : v === "partial"
+  ? '<span class="tag" style="background:var(--color-slot-soft);color:var(--color-slot)">~ partial</span>'
+  : '<span class="tag" style="background:var(--color-paper-2);color:var(--color-muted)">— no</span>';
+---
+<section id="compare" class="scroll-mt-20 border-y border-line bg-paper-2/50 py-20">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <span class="eyebrow">The honest comparison</span>
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        If your documents are all fill-in-the-blank, use a template engine.
+      </h2>
+      <p class="mt-4 text-lg text-ink-2">
+        Really. Tools like <code class="rounded bg-paper px-1.5 py-0.5">docxtpl</code> and Jinja
+        are excellent — and free — when every slot has a known answer. diffill earns
+        its place only when some fields need <strong class="text-ink">judgment</strong>,
+        and when you can’t risk the rest of the document changing.
+      </p>
+    </div>
+
+    <div class="card mt-10 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead class="bg-paper text-xs uppercase tracking-wide text-muted">
+            <tr>
+              <th class="px-5 py-3 font-semibold">What you need to do</th>
+              <th class="px-5 py-3 font-semibold">Template engine</th>
+              <th class="px-5 py-3 font-semibold">diffill</th>
+              <th class="px-5 py-3 font-semibold">Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class="border-t border-line align-top">
+                <td class="px-5 py-4 font-medium text-ink">{r.case}</td>
+                <td class="px-5 py-4" set:html={cell(r.template)} />
+                <td class="px-5 py-4" set:html={cell(r.diffill)} />
+                <td class="px-5 py-4 text-ink-2">{r.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="mt-5 max-w-2xl text-sm text-muted">
+      Rule of thumb: count your slots. Mostly data with a couple of written fields and a
+      structure you must preserve? That’s diffill’s wedge. Everything data, nothing to
+      protect? Save your money and template it.
+    </p>
+  </div>
+</section>

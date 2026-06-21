@@ -1,0 +1,52 @@
+---
+const faqs = [
+  {
+    q: "How is this different from docxtpl / Jinja templates?",
+    a: "For purely data-driven fields, it isn’t — a template engine is the right, cheaper tool, and we say so. diffill adds three things templates don’t: it validates every value against rules and re-drafts failures; it writes the fields that need judgment (a scope summary, a recital) from surrounding context; and it guarantees the rest of the document is never regenerated.",
+  },
+  {
+    q: "What happens to my document’s formulas, images and clauses?",
+    a: "Nothing. diffill edits your file in place and only ever changes the slots you marked. Formulas (e.g. =SUM), embedded images, styles, numbering and unmarked clauses are carried through unchanged — they’re never sent to the model and never rebuilt from scratch. The open-source library includes tests asserting embedded images are byte-identical after filling.",
+  },
+  {
+    q: "Is the generated text good enough to ship?",
+    a: "Treat generative slots as a strong first draft that a human reviews — especially in legal documents. diffill is deliberately scoped to short, constrained, context-bound fields (a capped-length summary), not open-ended drafting. For anything with a correct answer — a fee, a date, a jurisdiction — use a data-driven slot so the value is supplied and validated, never invented.",
+  },
+  {
+    q: "Where does my data go?",
+    a: "diffill is architected so your file’s structure is never uploaded to the model — only the marked slots and their surrounding context are sent to whichever inference endpoint you configure, including a self-hosted one. We are not asserting a specific privacy or compliance posture on this page. [[LEGAL_REVIEW_REQUIRED]] — the owner must document the actual data-handling terms before relying on them.",
+  },
+  {
+    q: "Which file formats are supported?",
+    a: "Word (.docx) — placeholders and content controls; Excel (.xlsx) — placeholder cells and named ranges; PDF — AcroForm form fields. PDF flowing-body-text infilling is not supported (PDF body text isn’t editable flow); only form fields are filled.",
+  },
+  {
+    q: "Do I need a GPU to try it?",
+    a: "No. The underlying library ships a deterministic mock engine so the whole tool — and the demo on this page — runs with zero infrastructure. A real diffusion endpoint is a drop-in swap via one environment variable when you’re ready.",
+  },
+];
+---
+<section id="faq" class="scroll-mt-20 border-t border-line py-20">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          The questions buyers actually ask
+        </h2>
+        <p class="mt-4 text-ink-2">Including the ones where the honest answer is “use something else.”</p>
+      </div>
+      <div class="divide-y divide-line">
+        {faqs.map((f) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left">
+              <span class="text-base font-semibold text-ink">{f.q}</span>
+              <span class="flex-none text-muted transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-ink-2" set:html={f.a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

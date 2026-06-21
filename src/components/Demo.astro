@@ -1,0 +1,217 @@
+---
+// The 30-second demo. Self-contained, no backend, no GPU: a faithful scripted
+// reveal of how diffill fills marked slots while locked structure stays put.
+// (Option B — a real backend via DEMO_BACKEND_URL — is stubbed and OFF by
+// default; see scripts/README and the demo's data-backend hook below.)
+const demoBackend = import.meta.env.PUBLIC_DEMO_BACKEND_URL || "";
+---
+<section id="demo" class="scroll-mt-20 border-y border-line bg-paper-2/60 py-20">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="eyebrow">The 30-second demo</span>
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        Watch the blanks fill — and the structure hold
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-ink-2">
+        A real services agreement. Hit <em>Fill</em>. Only the marked slots
+        change; the liability clause and the fee formula are never touched.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-[1.55fr_1fr]">
+      <!-- the document -->
+      <div class="card overflow-hidden" data-demo-backend={demoBackend}>
+        <div class="flex items-center justify-between border-b border-line bg-paper px-5 py-3">
+          <div class="flex items-center gap-2 text-sm font-semibold text-ink-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            services-agreement.docx
+          </div>
+          <span id="demo-stamp" class="tag bg-paper-2 text-muted">draft · blanks empty</span>
+        </div>
+
+        <article id="demo-doc" class="demo-doc px-6 py-6 text-[15px] leading-7 text-ink" data-state="empty">
+          <h3 class="text-center text-base font-bold tracking-wide">MUTUAL SERVICES AGREEMENT</h3>
+
+          <p class="mt-4"><span class="lbl">1. Parties.</span> This Agreement is made on
+            <mark class="slot" data-mode="data" data-fill="1 July 2026">‹effective date›</mark>
+            between
+            <mark class="slot" data-mode="data" data-fill="Acme Corporation">‹party name›</mark>
+            (the “Client”) and Diffill Services Ltd (the “Provider”).</p>
+
+          <p class="mt-3"><span class="lbl">2. Scope.</span> The Provider shall deliver the following to the Client:
+            <mark class="slot slot-gen" data-mode="generative"
+              data-fill="onboarding, configuration of the Client’s workspace, and monthly reporting and support throughout the term.">‹generated from the scope clause + deal data›</mark></p>
+
+          <div class="mt-4 rounded-xl border border-line bg-paper/60 p-3">
+            <div class="mb-1 flex items-center gap-2 text-xs font-semibold text-locked">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Fee schedule — formula locked
+            </div>
+            <table class="w-full text-sm">
+              <thead class="text-muted">
+                <tr><th class="text-left font-medium">Item</th><th class="text-right font-medium">Qty</th><th class="text-right font-medium">Unit</th><th class="text-right font-medium">Amount</th></tr>
+              </thead>
+              <tbody class="font-mono text-[13px]">
+                <tr><td class="py-0.5">Onboarding</td><td class="text-right">1</td><td class="text-right">£8,000</td><td class="text-right">£8,000</td></tr>
+                <tr><td class="py-0.5">Support (mo.)</td><td class="text-right">8</td><td class="text-right">£500</td><td class="text-right">£4,000</td></tr>
+                <tr class="border-t border-line"><td class="py-1 font-semibold" colspan="3">Total <span class="locked-formula">=SUM(D2:D3)</span></td><td class="py-1 text-right font-semibold">£12,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-4"><span class="lbl">3. Governing law.</span> This Agreement is governed by the laws of
+            <mark class="slot" data-mode="data" data-fill="England and Wales">‹governing law›</mark>.</p>
+
+          <p class="mt-3 locked-clause rounded-lg px-2 py-2">
+            <span class="lbl">4. Limitation of liability.</span> Neither party’s aggregate liability arising out of or
+            in connection with this Agreement shall exceed the fees paid in the twelve (12) months preceding the
+            claim, except for liability that cannot be excluded by law.
+            <span class="locked-badge">untouched</span>
+          </p>
+        </article>
+
+        <div class="flex flex-wrap items-center gap-3 border-t border-line bg-paper px-5 py-4">
+          <button id="demo-fill" class="btn btn-primary !py-2.5 text-sm">Fill document</button>
+          <button id="demo-reset" class="btn btn-ghost !py-2.5 text-sm" hidden>Reset</button>
+          <label class="ml-auto inline-flex cursor-pointer items-center gap-2 text-sm text-ink-2">
+            <input id="demo-diff" type="checkbox" class="h-4 w-4 accent-[var(--color-accent)]" />
+            Show what changed
+          </label>
+        </div>
+      </div>
+
+      <!-- the guarantee panel -->
+      <aside class="card p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">After filling</h3>
+        <div id="demo-summary" class="mt-3 text-2xl font-extrabold text-ink">5 blanks ready</div>
+        <p id="demo-subsummary" class="mt-1 text-sm text-ink-2">Press <strong>Fill</strong> to draft the marked slots.</p>
+
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-filled-soft);color:var(--color-filled)">✓</span>
+            <span><strong>Liability clause</strong> — byte-for-byte identical. Never sent to the model.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-filled-soft);color:var(--color-filled)">✓</span>
+            <span><strong>=SUM(D2:D3)</strong> — the fee formula survives, not recomputed by an AI.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-slot-soft);color:var(--color-slot)">●</span>
+            <span><strong>Data slots</strong> — party, date, jurisdiction, fee inserted from your deal record &amp; validated.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-accent-soft);color:var(--color-accent-ink)">✎</span>
+            <span><strong>Generative slot</strong> — the scope summary, written from the surrounding clause and the data above, capped at 200 chars.</span>
+          </li>
+        </ul>
+
+        <p class="mt-6 rounded-lg bg-paper-2 px-3 py-2 text-xs text-muted">
+          This demo runs entirely in your browser with deterministic sample values —
+          no upload, no model call. <span class="text-ink-2">Generated text in production
+          should always get a human review.</span>
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo-doc .slot {
+    background: var(--color-slot-soft);
+    color: var(--color-slot);
+    border-bottom: 2px dashed var(--color-slot);
+    border-radius: 4px; padding: 0 4px; font-style: italic;
+    transition: background .35s ease, color .35s ease, border-color .35s ease;
+  }
+  .demo-doc .slot.filled {
+    background: transparent; color: var(--color-ink);
+    border-bottom: 2px solid transparent; font-style: normal; font-weight: 600;
+  }
+  .demo-doc .slot.flash { background: var(--color-filled-soft); color: var(--color-filled); border-color: var(--color-filled); }
+  .lbl { font-weight: 700; }
+  .locked-formula { color: var(--color-locked); }
+  .locked-clause { background: transparent; transition: background .3s ease, outline-color .3s ease; outline: 1px solid transparent; }
+  .locked-badge {
+    display: none; margin-left: 6px; font-size: 11px; font-weight: 700;
+    color: var(--color-locked); background: var(--color-paper-2);
+    border-radius: 999px; padding: 1px 8px; vertical-align: middle;
+  }
+  /* "show what changed" view */
+  .demo-doc.diff .slot.filled { background: var(--color-filled-soft); border-bottom: 2px solid var(--color-filled); }
+  .demo-doc.diff .locked-clause { background: var(--color-paper-2); outline-color: var(--color-line-2); }
+  .demo-doc.diff .locked-badge { display: inline-block; }
+</style>
+
+<script>
+  const doc = document.getElementById("demo-doc");
+  const fillBtn = document.getElementById("demo-fill") as HTMLButtonElement | null;
+  const resetBtn = document.getElementById("demo-reset") as HTMLButtonElement | null;
+  const diffToggle = document.getElementById("demo-diff") as HTMLInputElement | null;
+  const stamp = document.getElementById("demo-stamp");
+  const summary = document.getElementById("demo-summary");
+  const subsummary = document.getElementById("demo-subsummary");
+
+  if (doc && fillBtn && resetBtn) {
+    const slots = Array.from(doc.querySelectorAll<HTMLElement>(".slot"));
+    const originals = slots.map((s) => s.textContent || "");
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    async function fill() {
+      if (doc.getAttribute("data-state") === "filled") return;
+      fillBtn!.disabled = true;
+      fillBtn!.textContent = "Filling…";
+      stamp!.textContent = "diffusing · re-mask loop";
+      let done = 0;
+      for (const s of slots) {
+        await sleep(420);
+        s.textContent = s.dataset.fill || "";
+        s.classList.add("filled", "flash");
+        done++;
+        summary!.textContent = `${done} of ${slots.length} blanks filled`;
+        setTimeout(() => s.classList.remove("flash"), 500);
+      }
+      doc.setAttribute("data-state", "filled");
+      stamp!.textContent = "filled · structure intact";
+      stamp!.className = "tag";
+      stamp!.style.background = "var(--color-filled-soft)";
+      stamp!.style.color = "var(--color-filled)";
+      summary!.textContent = `${slots.length} blanks filled · 0 clauses changed`;
+      subsummary!.innerHTML = "The liability clause and <strong>=SUM</strong> formula are byte-for-byte identical.";
+      fillBtn!.hidden = true;
+      resetBtn!.hidden = false;
+      if (diffToggle && !diffToggle.checked) { diffToggle.checked = true; doc.classList.add("diff"); }
+    }
+
+    function reset() {
+      slots.forEach((s, i) => { s.textContent = originals[i]; s.classList.remove("filled", "flash"); });
+      doc.setAttribute("data-state", "empty");
+      doc.classList.toggle("diff", !!diffToggle?.checked && false);
+      if (diffToggle) diffToggle.checked = false;
+      doc.classList.remove("diff");
+      stamp!.textContent = "draft · blanks empty";
+      stamp!.className = "tag bg-paper-2 text-muted";
+      stamp!.removeAttribute("style");
+      summary!.textContent = `${slots.length} blanks ready`;
+      subsummary!.innerHTML = "Press <strong>Fill</strong> to draft the marked slots.";
+      fillBtn!.hidden = false;
+      fillBtn!.disabled = false;
+      fillBtn!.textContent = "Fill document";
+      resetBtn!.hidden = true;
+    }
+
+    fillBtn.addEventListener("click", fill);
+    resetBtn.addEventListener("click", reset);
+    diffToggle?.addEventListener("change", () => doc.classList.toggle("diff", diffToggle.checked));
+
+    // Auto-play once when scrolled into view (respects reduced motion).
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { io.disconnect(); setTimeout(fill, 600); }
+        }
+      }, { threshold: 0.55 });
+      io.observe(doc);
+    }
+  }
+</script>

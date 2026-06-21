@@ -1,0 +1,96 @@
+---
+// The calculator does pure arithmetic on inputs the owner/visitor controls, so it
+// makes no efficiency claim of its own. Default values are clearly-marked examples,
+// NOT measured results — see the [[VERIFY]] note. The "with diffill" minutes is an
+// input, not a promise: measure it in a pilot.
+---
+<section id="roi" class="scroll-mt-20 border-y border-line bg-paper-2/50 py-20">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div>
+        <span class="eyebrow">Worked example</span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          Do the math on your own numbers
+        </h2>
+        <p class="mt-4 text-lg text-ink-2">
+          No magic multiplier. Put in how many documents your team fills, how long each
+          takes by hand, and what you’d expect with diffill. The arithmetic is yours to
+          check.
+        </p>
+        <p class="mt-4 rounded-lg bg-paper px-4 py-3 text-sm text-muted">
+          ⚠︎ The pre-filled figures are <strong class="text-ink-2">illustrative examples</strong>,
+          not measured results.
+          <span class="ph rounded px-1 py-0.5">[[VERIFY: replace defaults with your real volumes and a piloted “with diffill” time]]</span>
+        </p>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block text-sm">
+            <span class="font-medium text-ink-2">Documents filled / week</span>
+            <input id="roi-docs" type="number" min="0" value="25" class="roi-input" />
+          </label>
+          <label class="block text-sm">
+            <span class="font-medium text-ink-2">Minutes each, by hand</span>
+            <input id="roi-before" type="number" min="0" value="22" class="roi-input" />
+          </label>
+          <label class="block text-sm">
+            <span class="font-medium text-ink-2">Minutes each, with diffill <span class="text-muted">(your pilot)</span></span>
+            <input id="roi-after" type="number" min="0" value="6" class="roi-input" />
+          </label>
+          <label class="block text-sm">
+            <span class="font-medium text-ink-2">Loaded cost / hour (£)</span>
+            <input id="roi-rate" type="number" min="0" value="60" class="roi-input" />
+          </label>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-4">
+          <div class="rounded-xl bg-paper-2 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-muted">Hours saved / week</div>
+            <div id="roi-hours" class="mt-1 text-3xl font-extrabold text-ink">—</div>
+          </div>
+          <div class="rounded-xl p-4" style="background:var(--color-filled-soft)">
+            <div class="text-xs font-semibold uppercase tracking-wide" style="color:var(--color-filled)">Est. saving / year</div>
+            <div id="roi-year" class="mt-1 text-3xl font-extrabold" style="color:var(--color-filled)">—</div>
+          </div>
+        </div>
+        <p id="roi-formula" class="mt-4 font-mono text-xs text-muted"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .roi-input {
+    margin-top: 6px; width: 100%; border: 1px solid var(--color-line-2);
+    border-radius: 10px; background: #fff; padding: 10px 12px; font-size: 15px;
+    color: var(--color-ink);
+  }
+  .roi-input:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+</style>
+
+<script>
+  const ids = ["roi-docs", "roi-before", "roi-after", "roi-rate"] as const;
+  const els = Object.fromEntries(ids.map((i) => [i, document.getElementById(i) as HTMLInputElement]));
+  const hoursEl = document.getElementById("roi-hours");
+  const yearEl = document.getElementById("roi-year");
+  const formulaEl = document.getElementById("roi-formula");
+  const gbp = (n: number) => "£" + Math.round(n).toLocaleString("en-GB");
+
+  function recalc() {
+    if (!hoursEl || !yearEl || !formulaEl) return;
+    const docs = Math.max(0, +els["roi-docs"].value || 0);
+    const before = Math.max(0, +els["roi-before"].value || 0);
+    const after = Math.max(0, +els["roi-after"].value || 0);
+    const rate = Math.max(0, +els["roi-rate"].value || 0);
+    const savedMin = docs * Math.max(0, before - after);
+    const hours = savedMin / 60;
+    const perYear = hours * rate * 52;
+    hoursEl.textContent = hours.toFixed(1);
+    yearEl.textContent = gbp(perYear);
+    formulaEl.textContent =
+      `${docs} docs × (${before}−${after}) min ÷ 60 = ${hours.toFixed(1)} h/wk × £${rate} × 52 = ${gbp(perYear)}/yr`;
+  }
+  ids.forEach((i) => els[i].addEventListener("input", recalc));
+  recalc();
+</script>

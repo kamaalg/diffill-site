@@ -1,0 +1,53 @@
+---
+const steps = [
+  {
+    n: "01", t: "Extract",
+    d: "diffill reads only the regions you marked — a placeholder, a content control, a form field — plus the text around them. Your file’s structure is never sent anywhere.",
+  },
+  {
+    n: "02", t: "Canvas",
+    d: "It assembles a working surface: the slots that need filling as blanks, and everything known — your deal data and nearby clauses — locked in place as context.",
+  },
+  {
+    n: "03", t: "Diffuse",
+    d: "A diffusion model fills the blanks, checking each value against its rules (a date, a capped length, a number range). Anything that breaks a rule is re-drafted, not shipped.",
+  },
+  {
+    n: "04", t: "Write back",
+    d: "Filled values are inserted into your original file at the exact spot. Untouched clauses, formulas, styles and images are carried over unchanged — because they’re never regenerated.",
+  },
+];
+---
+<section id="how" class="scroll-mt-20 py-20">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <span class="eyebrow">How it works</span>
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        Four steps. The last one is the whole point.
+      </h2>
+      <p class="mt-4 text-lg text-ink-2">
+        The guarantee isn’t a promise — it’s mechanical. diffill edits your file in
+        place and only ever changes the slots you marked.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="card relative p-6">
+          <div class="font-mono text-sm font-bold text-accent">{s.n}</div>
+          <h3 class="mt-3 text-lg font-bold text-ink">{s.t}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-2">{s.d}</p>
+          {i < 3 && (
+            <span class="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-line-2 lg:block" aria-hidden="true">→</span>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <p class="mt-8 text-sm text-muted">
+      Want the engineering version? The pipeline, the constrained re-mask loop and
+      the in-place write-back are documented in the open-source library’s
+      <code class="rounded bg-paper-2 px-1.5 py-0.5">docs/architecture.md</code>.
+    </p>
+  </div>
+</section>

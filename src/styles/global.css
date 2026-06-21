@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+   diffill design system
+   Positioning: a credible legal-ops B2B product. Authoritative, calm,
+   precise. One confident accent (signal blue), warm paper background,
+   ink text, generous whitespace. Amber = "blank that needs judgment",
+   green = "filled & validated", neutral = "locked structure".
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #fbfbf9;
+  --color-paper-2: #f4f4f0;
+  --color-ink: #14171f;
+  --color-ink-2: #3a3f4b;
+  --color-muted: #6b7180;
+  --color-line: #e4e3dc;
+  --color-line-2: #d7d6cd;
+
+  --color-accent: #2f54eb;
+  --color-accent-ink: #1d3bbf;
+  --color-accent-soft: #eaefff;
+
+  --color-locked: #8a8f9c;     /* untouched structure */
+  --color-slot: #b7791f;       /* amber: a blank needing judgment */
+  --color-slot-soft: #fdf3df;
+  --color-filled: #1f9254;     /* green: filled + validated */
+  --color-filled-soft: #e6f6ec;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas,
+    monospace;
+
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgba(20, 23, 31, 0.04),
+    0 8px 30px rgba(20, 23, 31, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; }
+
+::selection { background: var(--color-accent-soft); }
+
+/* shared building blocks ------------------------------------------- */
+.container-x { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+
+.eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--color-accent-ink);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 600; font-size: 15px; line-height: 1;
+  padding: 14px 22px; border-radius: 12px;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  cursor: pointer; border: 1px solid transparent; text-decoration: none;
+}
+.btn-primary { background: var(--color-accent); color: #fff; box-shadow: 0 6px 18px rgba(47,84,235,.25); }
+.btn-primary:hover { background: var(--color-accent-ink); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--color-ink); border-color: var(--color-line-2); }
+.btn-ghost:hover { background: #fff; border-color: var(--color-muted); }
+
+.card {
+  background: #fff; border: 1px solid var(--color-line);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+}
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+}
+
+/* placeholder marker used for owner-fill content */
+.ph {
+  border: 1px dashed var(--color-line-2);
+  background: repeating-linear-gradient(45deg, #fff, #fff 8px, #faf9f4 8px, #faf9f4 16px);
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

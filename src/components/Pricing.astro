@@ -1,0 +1,64 @@
+---
+// Structure only — NO numbers. The owner sets figures (see CONTENT_TODO.md).
+const tiers = [
+  {
+    name: "Team", blurb: "For a single legal-ops or revenue team.",
+    model: "Per seat / month", featured: false,
+    feats: ["Up to [[PRICING_TBD]] documents / mo", "All formats: .docx · .xlsx · .pdf",
+            "Constraint validation", "Email support"],
+  },
+  {
+    name: "Scale", blurb: "For high-volume, recurring document runs.",
+    model: "Per volume", featured: true,
+    feats: ["Everything in Team", "[[PRICING_TBD]] documents / mo included",
+            "Batch / API filling", "Priority support", "Bring-your-own model endpoint"],
+  },
+  {
+    name: "Enterprise", blurb: "Self-hosted, security review, SLAs.",
+    model: "Custom", featured: false,
+    feats: ["Everything in Scale", "Self-hosted / VPC deployment",
+            "SSO & audit log", "Security review", "[[LEGAL_REVIEW_REQUIRED]] data terms"],
+  },
+];
+---
+<section id="pricing" class="scroll-mt-20 py-20">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        Simple tiers. Figures coming soon.
+      </h2>
+      <p class="mt-4 text-lg text-ink-2">
+        We’re finalising pricing with early customers. Tell us about your documents and
+        we’ll talk through the right fit.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      {tiers.map((t) => (
+        <div class={`card flex flex-col p-7 ${t.featured ? "ring-2 ring-[var(--color-accent)]" : ""}`}>
+          {t.featured && <span class="tag self-start" style="background:var(--color-accent);color:#fff">Most popular</span>}
+          <h3 class="mt-2 text-xl font-extrabold text-ink">{t.name}</h3>
+          <p class="mt-1 text-sm text-ink-2">{t.blurb}</p>
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="ph rounded-md px-2 py-1 text-lg font-bold">[[PRICING_TBD]]</span>
+            <span class="text-sm text-muted">{t.model}</span>
+          </div>
+          <ul class="mt-5 flex-1 space-y-2.5 text-sm text-ink-2">
+            {t.feats.map((f) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-filled">✓</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="#waitlist" class={`btn mt-6 w-full justify-center ${t.featured ? "btn-primary" : "btn-ghost"}`}>Talk to us</a>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-center text-sm text-muted">
+      Owner note: set figures in <code class="rounded bg-paper-2 px-1.5 py-0.5">CONTENT_TODO.md</code> before launch.
+      No payment system is wired up — these CTAs route to the contact form.
+    </p>
+  </div>
+</section>
