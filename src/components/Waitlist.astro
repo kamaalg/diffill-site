@@ -13,8 +13,9 @@ const leadUrl = import.meta.env.PUBLIC_LEAD_CAPTURE_URL || "";
           <span class="eyebrow !text-accent-soft">Request access</span>
           <h2 class="mt-4 text-2xl font-extrabold tracking-tight">Get early access to diffill</h2>
           <p class="mt-3 text-sm leading-relaxed text-paper-2/90">
-            Tell us what documents you fill. We’re onboarding contract and legal-ops
-            teams first, and we’ll show you a fill on one of your own templates.
+            Tell us what documents you fill — contracts, invoices, recurring
+            spreadsheets. We’re onboarding legal-ops and finance teams first, and we’ll
+            show you a fill on one of your own templates.
           </p>
           <ul class="mt-6 space-y-2 text-sm text-paper-2/80">
             <li class="flex items-center gap-2"><span style="color:var(--color-accent-soft)">→</span> No payment required to join</li>
@@ -39,7 +40,7 @@ const leadUrl = import.meta.env.PUBLIC_LEAD_CAPTURE_URL || "";
             </div>
             <div class="grid gap-1">
               <label for="lf-docs" class="text-sm font-medium text-ink-2">What documents do you fill?</label>
-              <textarea id="lf-docs" name="documents" rows="3" class="lf" placeholder="e.g. NDAs and MSAs from our approved Word templates, ~30/week"></textarea>
+              <textarea id="lf-docs" name="documents" rows="3" class="lf" placeholder="e.g. MSAs from our approved Word templates, or client invoices from an Excel sheet, ~30/week"></textarea>
             </div>
             <!-- honeypot: hidden from humans, catches bots; no cookies/tracking -->
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />

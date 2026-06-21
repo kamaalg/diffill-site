@@ -1,6 +1,8 @@
 ---
 // The 30-second demo. Self-contained, no backend, no GPU: a faithful scripted
 // reveal of how diffill fills marked slots while locked structure stays put.
+// Two documents — a contract (.docx) and an invoice (.xlsx) — via a tab toggle,
+// so both legal-ops and finance buyers see their own file type.
 // (Option B — a real backend via DEMO_BACKEND_URL — is stubbed and OFF by
 // default; see scripts/README and the demo's data-backend hook below.)
 const demoBackend = import.meta.env.PUBLIC_DEMO_BACKEND_URL || "";
@@ -13,64 +15,86 @@ const demoBackend = import.meta.env.PUBLIC_DEMO_BACKEND_URL || "";
         Watch the blanks fill — and the structure hold
       </h2>
       <p class="mx-auto mt-4 max-w-xl text-lg text-ink-2">
-        A real services agreement. Hit <em>Fill</em>. Only the marked slots
-        change; the liability clause and the fee formula are never touched.
+        A real contract and a real invoice. Hit <em>Fill</em>. Only the marked
+        slots change — the liability clause and the <code class="rounded bg-paper px-1 py-0.5 text-[0.9em]">=SUM</code>
+        formula are never touched.
       </p>
     </div>
 
-    <div class="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-[1.55fr_1fr]">
-      <!-- the document -->
-      <div class="card overflow-hidden" data-demo-backend={demoBackend}>
-        <div class="flex items-center justify-between border-b border-line bg-paper px-5 py-3">
-          <div class="flex items-center gap-2 text-sm font-semibold text-ink-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-            services-agreement.docx
+    <!-- doc-type tabs -->
+    <div class="mx-auto mt-8 flex max-w-xs items-center gap-1 rounded-xl border border-line bg-paper p-1">
+      <button class="demo-tab flex-1 rounded-lg px-3 py-2 text-sm font-semibold" data-tab="contract" aria-pressed="true">
+        Contract <span class="text-muted">.docx</span>
+      </button>
+      <button class="demo-tab flex-1 rounded-lg px-3 py-2 text-sm font-semibold" data-tab="invoice" aria-pressed="false">
+        Invoice <span class="text-muted">.xlsx</span>
+      </button>
+    </div>
+
+    <div class="mx-auto mt-8 grid max-w-5xl gap-6 lg:grid-cols-[1.55fr_1fr]" data-demo-backend={demoBackend}>
+      <!-- left: documents -->
+      <div>
+        <!-- CONTRACT -->
+        <div class="card overflow-hidden demo-pane" data-pane="contract">
+          <div class="flex items-center justify-between border-b border-line bg-paper px-5 py-3">
+            <div class="flex items-center gap-2 text-sm font-semibold text-ink-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              services-agreement.docx
+            </div>
+            <span class="demo-stamp tag bg-paper-2 text-muted">draft · blanks empty</span>
           </div>
-          <span id="demo-stamp" class="tag bg-paper-2 text-muted">draft · blanks empty</span>
+
+          <article class="demo-doc px-6 py-6 text-[15px] leading-7 text-ink" data-state="empty">
+            <h3 class="text-center text-base font-bold tracking-wide">MUTUAL SERVICES AGREEMENT</h3>
+            <p class="mt-4"><span class="lbl">1. Parties.</span> This Agreement is made on
+              <mark class="slot" data-mode="data" data-fill="1 July 2026">‹effective date›</mark>
+              between
+              <mark class="slot" data-mode="data" data-fill="Acme Corporation">‹party name›</mark>
+              (the “Client”) and Diffill Services Ltd (the “Provider”).</p>
+            <p class="mt-3"><span class="lbl">2. Scope.</span> The Provider shall deliver the following to the Client:
+              <mark class="slot slot-gen" data-mode="generative"
+                data-fill="onboarding, configuration of the Client’s workspace, and monthly reporting and support throughout the term.">‹generated from the scope clause + deal data›</mark></p>
+            <p class="mt-4"><span class="lbl">3. Governing law.</span> This Agreement is governed by the laws of
+              <mark class="slot" data-mode="data" data-fill="England and Wales">‹governing law›</mark>.</p>
+            <p class="mt-3 locked-clause rounded-lg px-2 py-2">
+              <span class="lbl">4. Limitation of liability.</span> Neither party’s aggregate liability arising out of or
+              in connection with this Agreement shall exceed the fees paid in the twelve (12) months preceding the
+              claim, except for liability that cannot be excluded by law.
+              <span class="locked-badge">untouched</span>
+            </p>
+          </article>
         </div>
 
-        <article id="demo-doc" class="demo-doc px-6 py-6 text-[15px] leading-7 text-ink" data-state="empty">
-          <h3 class="text-center text-base font-bold tracking-wide">MUTUAL SERVICES AGREEMENT</h3>
-
-          <p class="mt-4"><span class="lbl">1. Parties.</span> This Agreement is made on
-            <mark class="slot" data-mode="data" data-fill="1 July 2026">‹effective date›</mark>
-            between
-            <mark class="slot" data-mode="data" data-fill="Acme Corporation">‹party name›</mark>
-            (the “Client”) and Diffill Services Ltd (the “Provider”).</p>
-
-          <p class="mt-3"><span class="lbl">2. Scope.</span> The Provider shall deliver the following to the Client:
-            <mark class="slot slot-gen" data-mode="generative"
-              data-fill="onboarding, configuration of the Client’s workspace, and monthly reporting and support throughout the term.">‹generated from the scope clause + deal data›</mark></p>
-
-          <div class="mt-4 rounded-xl border border-line bg-paper/60 p-3">
-            <div class="mb-1 flex items-center gap-2 text-xs font-semibold text-locked">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              Fee schedule — formula locked
+        <!-- INVOICE -->
+        <div class="card overflow-hidden demo-pane" data-pane="invoice" hidden>
+          <div class="flex items-center justify-between border-b border-line bg-paper px-5 py-3">
+            <div class="flex items-center gap-2 text-sm font-semibold text-ink-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+              invoice.xlsx
             </div>
-            <table class="w-full text-sm">
-              <thead class="text-muted">
-                <tr><th class="text-left font-medium">Item</th><th class="text-right font-medium">Qty</th><th class="text-right font-medium">Unit</th><th class="text-right font-medium">Amount</th></tr>
-              </thead>
-              <tbody class="font-mono text-[13px]">
-                <tr><td class="py-0.5">Onboarding</td><td class="text-right">1</td><td class="text-right">£8,000</td><td class="text-right">£8,000</td></tr>
-                <tr><td class="py-0.5">Support (mo.)</td><td class="text-right">8</td><td class="text-right">£500</td><td class="text-right">£4,000</td></tr>
-                <tr class="border-t border-line"><td class="py-1 font-semibold" colspan="3">Total <span class="locked-formula">=SUM(D2:D3)</span></td><td class="py-1 text-right font-semibold">£12,000</td></tr>
-              </tbody>
-            </table>
+            <span class="demo-stamp tag bg-paper-2 text-muted">draft · blanks empty</span>
           </div>
 
-          <p class="mt-4"><span class="lbl">3. Governing law.</span> This Agreement is governed by the laws of
-            <mark class="slot" data-mode="data" data-fill="England and Wales">‹governing law›</mark>.</p>
+          <article class="demo-doc demo-sheet px-4 py-4 text-ink" data-state="empty">
+            <div class="sheet">
+              <div class="srow shead"><div class="scell rownum"></div><div class="scell">A</div><div class="scell">B</div><div class="scell num">C</div><div class="scell num">D</div><div class="scell num">E</div></div>
+              <div class="srow"><div class="scell rownum">1</div><div class="scell strong">INVOICE</div><div class="scell"></div><div class="scell num"></div><div class="scell num"></div><div class="scell num"></div></div>
+              <div class="srow"><div class="scell rownum">2</div><div class="scell">Bill to</div><div class="scell"><mark class="slot" data-mode="data" data-fill="Acme Corporation">‹client name›</mark></div><div class="scell num"></div><div class="scell num"></div><div class="scell num"></div></div>
+              <div class="srow"><div class="scell rownum">3</div><div class="scell">Date</div><div class="scell"><mark class="slot" data-mode="data" data-fill="2026-07-01">‹date›</mark></div><div class="scell num"></div><div class="scell num"></div><div class="scell num"></div></div>
+              <div class="srow shead2"><div class="scell rownum">5</div><div class="scell">SKU</div><div class="scell">Description</div><div class="scell num">Qty</div><div class="scell num">Unit</div><div class="scell num">Amount</div></div>
+              <div class="srow"><div class="scell rownum">6</div><div class="scell mono dim">2x wdgt-a</div><div class="scell"><mark class="slot slot-gen" data-mode="generative" data-fill="Widget A">‹from SKU›</mark></div><div class="scell num"><mark class="slot" data-mode="data" data-fill="2">‹qty›</mark></div><div class="scell num"><mark class="slot" data-mode="data" data-fill="£20.00">‹unit›</mark></div><div class="scell num locked-cell" title="locked formula">=C6*D6</div></div>
+              <div class="srow"><div class="scell rownum">7</div><div class="scell mono dim">1x gizmo-b</div><div class="scell"><mark class="slot slot-gen" data-mode="generative" data-fill="Gizmo B">‹from SKU›</mark></div><div class="scell num"><mark class="slot" data-mode="data" data-fill="1">‹qty›</mark></div><div class="scell num"><mark class="slot" data-mode="data" data-fill="£50.00">‹unit›</mark></div><div class="scell num locked-cell" title="locked formula">=C7*D7</div></div>
+              <div class="srow stotal"><div class="scell rownum">8</div><div class="scell"></div><div class="scell"></div><div class="scell num"></div><div class="scell num strong">Total</div><div class="scell num locked-cell strong" title="locked formula">=SUM(E6:E7)</div></div>
+            </div>
+            <p class="mt-3 flex items-center gap-2 px-1 text-xs text-locked">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Amount &amp; Total cells stay as formulas — recalculated by Excel, never rewritten by the model.
+            </p>
+          </article>
+        </div>
 
-          <p class="mt-3 locked-clause rounded-lg px-2 py-2">
-            <span class="lbl">4. Limitation of liability.</span> Neither party’s aggregate liability arising out of or
-            in connection with this Agreement shall exceed the fees paid in the twelve (12) months preceding the
-            claim, except for liability that cannot be excluded by law.
-            <span class="locked-badge">untouched</span>
-          </p>
-        </article>
-
-        <div class="flex flex-wrap items-center gap-3 border-t border-line bg-paper px-5 py-4">
+        <!-- shared controls -->
+        <div class="card mt-4 flex flex-wrap items-center gap-3 px-5 py-4">
           <button id="demo-fill" class="btn btn-primary !py-2.5 text-sm">Fill document</button>
           <button id="demo-reset" class="btn btn-ghost !py-2.5 text-sm" hidden>Reset</button>
           <label class="ml-auto inline-flex cursor-pointer items-center gap-2 text-sm text-ink-2">
@@ -80,28 +104,28 @@ const demoBackend = import.meta.env.PUBLIC_DEMO_BACKEND_URL || "";
         </div>
       </div>
 
-      <!-- the guarantee panel -->
+      <!-- right: the guarantee panel (vertical-neutral) -->
       <aside class="card p-6">
         <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">After filling</h3>
-        <div id="demo-summary" class="mt-3 text-2xl font-extrabold text-ink">5 blanks ready</div>
+        <div id="demo-summary" class="mt-3 text-2xl font-extrabold text-ink">Ready to fill</div>
         <p id="demo-subsummary" class="mt-1 text-sm text-ink-2">Press <strong>Fill</strong> to draft the marked slots.</p>
 
         <ul class="mt-6 space-y-3 text-sm">
           <li class="flex items-start gap-3">
             <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-filled-soft);color:var(--color-filled)">✓</span>
-            <span><strong>Liability clause</strong> — byte-for-byte identical. Never sent to the model.</span>
+            <span><strong>Locked structure</strong> — clauses, formulas, styles &amp; images are never sent to the model.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-filled-soft);color:var(--color-filled)">✓</span>
-            <span><strong>=SUM(D2:D3)</strong> — the fee formula survives, not recomputed by an AI.</span>
+            <span><strong>=SUM and other formulas survive</strong> — recalculated by your app, not invented by an AI.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-slot-soft);color:var(--color-slot)">●</span>
-            <span><strong>Data slots</strong> — party, date, jurisdiction, fee inserted from your deal record &amp; validated.</span>
+            <span><strong>Data slots</strong> — names, dates, quantities &amp; amounts inserted from your records &amp; validated.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="mt-0.5 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full" style="background:var(--color-accent-soft);color:var(--color-accent-ink)">✎</span>
-            <span><strong>Generative slot</strong> — the scope summary, written from the surrounding clause and the data above, capped at 200 chars.</span>
+            <span><strong>Generative slot</strong> — the written field (a scope summary, a clean line-item name) drafted from surrounding context.</span>
           </li>
         </ul>
 
@@ -116,6 +140,11 @@ const demoBackend = import.meta.env.PUBLIC_DEMO_BACKEND_URL || "";
 </section>
 
 <style>
+  /* tabs */
+  .demo-tab { color: var(--color-muted); transition: all .15s ease; }
+  .demo-tab[aria-pressed="true"] { background: #fff; color: var(--color-ink); box-shadow: var(--shadow-card); }
+
+  /* slots (shared by both docs) */
   .demo-doc .slot {
     background: var(--color-slot-soft);
     color: var(--color-slot);
@@ -129,89 +158,139 @@ const demoBackend = import.meta.env.PUBLIC_DEMO_BACKEND_URL || "";
   }
   .demo-doc .slot.flash { background: var(--color-filled-soft); color: var(--color-filled); border-color: var(--color-filled); }
   .lbl { font-weight: 700; }
-  .locked-formula { color: var(--color-locked); }
   .locked-clause { background: transparent; transition: background .3s ease, outline-color .3s ease; outline: 1px solid transparent; }
   .locked-badge {
     display: none; margin-left: 6px; font-size: 11px; font-weight: 700;
     color: var(--color-locked); background: var(--color-paper-2);
     border-radius: 999px; padding: 1px 8px; vertical-align: middle;
   }
-  /* "show what changed" view */
   .demo-doc.diff .slot.filled { background: var(--color-filled-soft); border-bottom: 2px solid var(--color-filled); }
   .demo-doc.diff .locked-clause { background: var(--color-paper-2); outline-color: var(--color-line-2); }
   .demo-doc.diff .locked-badge { display: inline-block; }
+
+  /* spreadsheet */
+  .sheet { border: 1px solid var(--color-line-2); border-radius: 8px; overflow: hidden; font-size: 13px; }
+  .srow { display: grid; grid-template-columns: 30px 1.4fr 1.6fr 0.7fr 0.9fr 1fr; }
+  .scell { padding: 6px 8px; border-bottom: 1px solid var(--color-line); border-right: 1px solid var(--color-line); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .scell.num { text-align: right; }
+  .scell.rownum, .shead .scell { background: var(--color-paper-2); color: var(--color-muted); text-align: center; font-weight: 600; font-size: 11px; }
+  .shead2 .scell { background: var(--color-paper); font-weight: 700; color: var(--color-ink-2); }
+  .stotal .scell { border-top: 2px solid var(--color-line-2); }
+  .scell.strong { font-weight: 700; }
+  .scell.mono { font-family: var(--font-mono); }
+  .scell.dim { color: var(--color-muted); }
+  .demo-sheet .locked-cell { font-family: var(--font-mono); color: var(--color-locked); background: repeating-linear-gradient(45deg,#fff,#fff 6px,#f7f7f2 6px,#f7f7f2 12px); }
+  .demo-doc.diff .locked-cell { outline: 1px dashed var(--color-line-2); outline-offset: -3px; }
 </style>
 
 <script>
-  const doc = document.getElementById("demo-doc");
+  const panes = Array.from(document.querySelectorAll<HTMLElement>(".demo-pane"));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".demo-tab"));
   const fillBtn = document.getElementById("demo-fill") as HTMLButtonElement | null;
   const resetBtn = document.getElementById("demo-reset") as HTMLButtonElement | null;
   const diffToggle = document.getElementById("demo-diff") as HTMLInputElement | null;
-  const stamp = document.getElementById("demo-stamp");
   const summary = document.getElementById("demo-summary");
   const subsummary = document.getElementById("demo-subsummary");
 
-  if (doc && fillBtn && resetBtn) {
-    const slots = Array.from(doc.querySelectorAll<HTMLElement>(".slot"));
-    const originals = slots.map((s) => s.textContent || "");
+  if (panes.length && fillBtn && resetBtn && diffToggle && summary && subsummary) {
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const activePane = () => panes.find((p) => !p.hasAttribute("hidden"))!;
+    const docOf = (pane: HTMLElement) => pane.querySelector<HTMLElement>(".demo-doc")!;
+    const stampOf = (pane: HTMLElement) => pane.querySelector<HTMLElement>(".demo-stamp")!;
+    // remember each doc's original placeholder text
+    panes.forEach((p) => {
+      const slots = docOf(p).querySelectorAll<HTMLElement>(".slot");
+      slots.forEach((s) => (s.dataset.orig = s.textContent || ""));
+    });
+
+    let busy = false;
+
+    function syncControls() {
+      const doc = docOf(activePane());
+      const filled = doc.getAttribute("data-state") === "filled";
+      fillBtn!.hidden = filled;
+      resetBtn!.hidden = !filled;
+      diffToggle!.checked = doc.classList.contains("diff");
+      const slots = doc.querySelectorAll(".slot");
+      if (!filled) {
+        summary!.textContent = `${slots.length} blanks ready`;
+        subsummary!.innerHTML = "Press <strong>Fill</strong> to draft the marked slots.";
+      } else {
+        summary!.textContent = `${slots.length} blanks filled · 0 changed`;
+        subsummary!.innerHTML = "The locked clause and <strong>=SUM</strong> formula are byte-for-byte identical.";
+      }
+    }
 
     async function fill() {
-      if (doc.getAttribute("data-state") === "filled") return;
+      const pane = activePane();
+      const doc = docOf(pane);
+      if (busy || doc.getAttribute("data-state") === "filled") return;
+      busy = true;
       fillBtn!.disabled = true;
       fillBtn!.textContent = "Filling…";
-      stamp!.textContent = "diffusing · re-mask loop";
+      stampOf(pane).textContent = "diffusing · re-mask loop";
+      const slots = Array.from(doc.querySelectorAll<HTMLElement>(".slot"));
       let done = 0;
       for (const s of slots) {
-        await sleep(420);
+        await sleep(360);
         s.textContent = s.dataset.fill || "";
         s.classList.add("filled", "flash");
         done++;
         summary!.textContent = `${done} of ${slots.length} blanks filled`;
-        setTimeout(() => s.classList.remove("flash"), 500);
+        setTimeout(() => s.classList.remove("flash"), 480);
       }
       doc.setAttribute("data-state", "filled");
-      stamp!.textContent = "filled · structure intact";
-      stamp!.className = "tag";
-      stamp!.style.background = "var(--color-filled-soft)";
-      stamp!.style.color = "var(--color-filled)";
-      summary!.textContent = `${slots.length} blanks filled · 0 clauses changed`;
-      subsummary!.innerHTML = "The liability clause and <strong>=SUM</strong> formula are byte-for-byte identical.";
-      fillBtn!.hidden = true;
-      resetBtn!.hidden = false;
-      if (diffToggle && !diffToggle.checked) { diffToggle.checked = true; doc.classList.add("diff"); }
+      const stamp = stampOf(pane);
+      stamp.textContent = "filled · structure intact";
+      stamp.className = "demo-stamp tag";
+      stamp.style.background = "var(--color-filled-soft)";
+      stamp.style.color = "var(--color-filled)";
+      doc.classList.add("diff");
+      busy = false;
+      fillBtn!.disabled = false;
+      fillBtn!.textContent = "Fill document";
+      syncControls();
     }
 
     function reset() {
-      slots.forEach((s, i) => { s.textContent = originals[i]; s.classList.remove("filled", "flash"); });
+      if (busy) return;
+      const pane = activePane();
+      const doc = docOf(pane);
+      doc.querySelectorAll<HTMLElement>(".slot").forEach((s) => {
+        s.textContent = s.dataset.orig || "";
+        s.classList.remove("filled", "flash");
+      });
       doc.setAttribute("data-state", "empty");
-      doc.classList.toggle("diff", !!diffToggle?.checked && false);
-      if (diffToggle) diffToggle.checked = false;
       doc.classList.remove("diff");
-      stamp!.textContent = "draft · blanks empty";
-      stamp!.className = "tag bg-paper-2 text-muted";
-      stamp!.removeAttribute("style");
-      summary!.textContent = `${slots.length} blanks ready`;
-      subsummary!.innerHTML = "Press <strong>Fill</strong> to draft the marked slots.";
-      fillBtn!.hidden = false;
-      fillBtn!.disabled = false;
-      fillBtn!.textContent = "Fill document";
-      resetBtn!.hidden = true;
+      const stamp = stampOf(pane);
+      stamp.textContent = "draft · blanks empty";
+      stamp.className = "demo-stamp tag bg-paper-2 text-muted";
+      stamp.removeAttribute("style");
+      syncControls();
     }
 
+    function switchTab(name: string) {
+      panes.forEach((p) => p.toggleAttribute("hidden", p.dataset.pane !== name));
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.tab === name)));
+      syncControls();
+      const doc = docOf(activePane());
+      if (!busy && doc.getAttribute("data-state") === "empty") setTimeout(fill, 350);
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => switchTab(t.dataset.tab!)));
     fillBtn.addEventListener("click", fill);
     resetBtn.addEventListener("click", reset);
-    diffToggle?.addEventListener("change", () => doc.classList.toggle("diff", diffToggle.checked));
+    diffToggle.addEventListener("change", () =>
+      docOf(activePane()).classList.toggle("diff", diffToggle.checked));
 
-    // Auto-play once when scrolled into view (respects reduced motion).
+    syncControls();
+    // autoplay the first (contract) doc when it scrolls into view
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) {
       const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) { io.disconnect(); setTimeout(fill, 600); }
-        }
-      }, { threshold: 0.55 });
-      io.observe(doc);
+        for (const e of entries) if (e.isIntersecting) { io.disconnect(); setTimeout(fill, 600); }
+      }, { threshold: 0.4 });
+      io.observe(activePane());
     }
   }
 </script>

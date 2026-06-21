@@ -1,62 +1,73 @@
 ---
+const primary = [
+  {
+    badge: "Legal-ops",
+    title: "Contract drafting",
+    file: "services-agreement.docx",
+    body: "Your templates already encode the language counsel approved. diffill fills the deal-specific blanks — parties, dates, jurisdiction, fees — from the deal record, and drafts the scope or recital language from the surrounding clause. The liability cap, the boilerplate, the numbering: untouched.",
+    points: ["Clauses provably unchanged", "Word content controls supported",
+             "Data fields validated, not guessed", "Generated language stays on-context"],
+    note: "High-stakes fields (jurisdiction, fees, defined terms) are designed to be data-driven — supplied, not generated. Generative slots are for language, and should be reviewed by a human.",
+  },
+  {
+    badge: "Finance",
+    title: "Invoices & spreadsheets",
+    file: "invoice.xlsx",
+    body: "The work finance teams dread automating, because one wrong cell breaks the sheet. diffill drops client names, dates, quantities and prices into the right cells from your records — validated against type and range — and tidies terse line items into clean descriptions. Every =SUM, every cross-sheet reference, every number format survives, because formula cells are never regenerated.",
+    points: ["=SUM & formulas survive intact", "Named ranges & placeholder cells",
+             "Numbers validated (type, range)", "Styles & merged cells preserved"],
+    note: "Anything with a correct answer — a quantity, a unit price, a date — is a data-driven slot, so the value is supplied and validated, never invented. Amount and total cells stay as formulas.",
+  },
+];
 const others = [
-  {
-    t: "Proposals & RFP responses",
-    d: "Boilerplate and pricing tables stay fixed; the executive summary and scope sections are drafted from the client brief and the line items you supply.",
-  },
-  {
-    t: "Regulated & recurring paperwork",
-    d: "Forms where most fields are data (PDF AcroForm, named ranges) and a few need a short written justification — with every figure validated before it lands.",
-  },
+  { t: "Proposals & RFP responses", d: "Boilerplate and pricing tables stay fixed; the executive summary and scope sections are drafted from the client brief and the line items you supply." },
+  { t: "Regulated & recurring paperwork", d: "PDF forms and renewals where most fields are data (AcroForm, named ranges) and a few need a short written justification — every figure validated before it lands." },
 ];
 ---
 <section id="use-cases" class="scroll-mt-20 py-20">
   <div class="container-x">
-    <span class="eyebrow">Built for contracts first</span>
-    <div class="mt-4 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-      <!-- beachhead, featured -->
-      <div class="card relative overflow-hidden p-8">
-        <div class="absolute right-0 top-0 h-28 w-28 rounded-bl-[80px]" style="background:var(--color-accent-soft)"></div>
-        <span class="tag" style="background:var(--color-accent);color:#fff">Primary use case</span>
-        <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-          Contract drafting for legal-ops
-        </h2>
-        <p class="mt-3 text-ink-2">
-          Your templates already encode the language your counsel approved. diffill
-          fills the deal-specific blanks — parties, dates, jurisdiction, fees — straight
-          from the deal record, and drafts the scope or recital language from the
-          surrounding clause. The liability cap, the boilerplate, the numbering: untouched.
-        </p>
-        <ul class="mt-5 grid gap-2 text-sm text-ink-2 sm:grid-cols-2">
-          <li class="flex items-center gap-2"><span class="text-filled">✓</span> Data fields validated, not guessed</li>
-          <li class="flex items-center gap-2"><span class="text-filled">✓</span> Clauses provably unchanged</li>
-          <li class="flex items-center gap-2"><span class="text-filled">✓</span> Generated language stays on-context</li>
-          <li class="flex items-center gap-2"><span class="text-filled">✓</span> Word content controls supported</li>
-        </ul>
-        <p class="mt-6 rounded-lg bg-paper-2 px-3 py-2 text-xs text-muted">
-          High-stakes fields (jurisdiction, fees, defined terms) are designed to be
-          <strong class="text-ink-2">data-driven</strong> — supplied, not generated.
-          Generative slots are for language, and should be reviewed by a human.
-          <span class="ph rounded px-1 py-0.5">[[LEGAL_REVIEW_REQUIRED]]</span>
-        </p>
-      </div>
+    <span class="eyebrow">Two teams, one wedge</span>
+    <h2 class="mt-4 max-w-2xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+      Built for the documents you can’t afford to get wrong
+    </h2>
 
-      <!-- secondary -->
-      <div class="grid gap-5">
-        <p class="text-sm font-semibold uppercase tracking-wide text-muted">Also works for</p>
-        {others.map((o) => (
-          <div class="card p-6">
-            <h3 class="text-lg font-bold text-ink">{o.t}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-2">{o.d}</p>
+    <!-- co-primary verticals -->
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {primary.map((p) => (
+        <div class="card flex flex-col p-8">
+          <div class="flex items-center justify-between">
+            <span class="tag" style="background:var(--color-accent);color:#fff">{p.badge}</span>
+            <span class="font-mono text-xs text-muted">{p.file}</span>
           </div>
-        ))}
-        <div class="card p-6">
-          <div class="flex items-center gap-3">
-            <div class="ph flex h-12 flex-1 items-center justify-center rounded-lg text-xs">[[PLACEHOLDER_TESTIMONIAL]]</div>
-          </div>
-          <p class="mt-3 text-xs text-muted">A customer quote from the beachhead vertical goes here once you have one.</p>
+          <h3 class="mt-4 text-2xl font-extrabold tracking-tight text-ink">{p.title}</h3>
+          <p class="mt-3 text-ink-2">{p.body}</p>
+          <ul class="mt-5 grid gap-2 text-sm text-ink-2 sm:grid-cols-2">
+            {p.points.map((pt) => (
+              <li class="flex items-center gap-2"><span class="text-filled">✓</span> {pt}</li>
+            ))}
+          </ul>
+          <p class="mt-auto pt-5">
+            <span class="block rounded-lg bg-paper-2 px-3 py-2 text-xs text-muted">{p.note}</span>
+          </p>
         </div>
-      </div>
+      ))}
     </div>
+
+    <!-- secondary -->
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <p class="self-center text-sm font-semibold uppercase tracking-wide text-muted">Also works for →</p>
+      {others.map((o) => (
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-ink">{o.t}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-2">{o.d}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="ph flex h-14 items-center justify-center rounded-lg text-xs">[[PLACEHOLDER_TESTIMONIAL — legal-ops]]</div>
+      <div class="ph flex h-14 items-center justify-center rounded-lg text-xs">[[PLACEHOLDER_TESTIMONIAL — finance]]</div>
+    </div>
+    <p class="mt-3 text-xs text-muted">Add real, permitted customer quotes here — one per vertical — once you have them.</p>
   </div>
 </section>
